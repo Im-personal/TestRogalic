@@ -1,0 +1,58 @@
+.tile{
+	 background-size: 100%; 
+}
+
+.wall{
+	background-image: url(../images/tile-W.png);
+}
+.space{
+	background-image: url(../images/tile-.png);
+}
+
+.heal{
+	background-image: url(../images/tile-HP.png)
+}
+
+.knife{
+	background-image: url(../images/tile-SW.png)
+}
+
+.enemy{
+	background-image: url(../images/tile-P.png)
+}
+
+.player{
+	background-image: url(../images/tile-E.png)
+}
+
+.animated{
+	transition: transform 0.3s ease-in;	
+}
+
+.hp{
+	position: absolute;
+	background-color: red;
+	height: 2px;
+	width: 100%;
+}
+
+.attack{
+	position: absolute;
+	background-color: blue;
+	height: 2px;
+	top:-2px;
+	width: 100%;
+}
+
+.entity{
+	position: absolute;
+	width: 25.6px; 
+	height: 25.6px;
+	background-size: 100%; 
+	transition: left 0.3s ease-in-out, top 0.3s ease-in-out;
+}
+
+.gamerow{
+	display: flex;
+    flex-direction: row;
+}
