@@ -1,34 +1,69 @@
-
-
-var field = document.getElementsByClassName("field")[0];
-var mapGrid = new Array(40)
-for(let i = 0; i<40;i++)mapGrid[i]=new Array(24)
-
-function createMap(){
+class Game{
 	
-	for(let i = 0; i<24;i++){
-		let row = document.createElement("div");
-		row.classList = "gamerow";
+	constructor(){
 		
-		for(let j = 0; j<40;j++){
-			let tile = document.createElement("div");
-			tile.classList = "tile space";
+	}
+	
+	
+	init(){
+		
+		this.initField();
+		this.initPlayer();
+		this.initEnemies();
+		
+	}
+	
+	initField(){
+		this.field = new Field(40,25);
+		
+		let styles = `
+			.sizedTile{
+				width: `+this.field.tilewidth+`px; 
+				height: `+this.field.tileheight+`px;
+			}
+		`
 			
-			mapGrid[j][i] = tile;
-			row.append(tile)
-		}
+		var styleSheet = document.createElement("style")
+		styleSheet.textContent = styles
+		document.head.appendChild(styleSheet)
+	}
+	
+	initPlayer(){
+		this.player = new Entity(this.field, PLAYER)
+	}
+	
+	initEnemies(){
+		this.enemies = new Array(10);
+		for(let i = 0; i<this.enemies.length;i++)
+			this.enemies[i] = new Entity(this.field,ENEMY)
+	}
+	
+	update(){
+		this.enemies.forEach((enemy)=>{
+			if(enemy.hp<=0){
+				enemy.domentitiy.hidden=true;
+			}
+			enemy.searchAndMove(this.player);
+		})
+		if(this.player.hp<=0)
+			this.player.domentitiy.hidden = true;
+	}
+	
+	playerAttack(){
+		let damaged = false;
+		this.enemies.forEach((enemy)=>{
+			if(distance(this.player,enemy)<2)
+				if(this.player.attackcharge>=this.player.maxcharge){
+					enemy.damage(this.player.strength,this.player);
+					damaged = true;
+				}
+			
+		})
 		
-		field.append(row);
+		if(damaged){
+			this.player.attackcharge = -1;
+			this.player.update();
+		}
 	}
 	
 }
-
-
-function createEnemy(){
-	let enemy = document.createElement("div")
-	enemy.classList = "entity enemy"
-	enemy.style.top = "0px";
-	enemy.style.left = "0px";
-	field.append(enemy)
-}
-

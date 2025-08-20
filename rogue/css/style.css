@@ -25,8 +25,12 @@
 	background-image: url(../images/tile-E.png)
 }
 
-.animated{
-	transition: transform 0.3s ease-in;	
+.username{
+	position: absolute;
+	top:-15px;
+	font-size:10px;
+	
+    user-select: none;
 }
 
 .hp{
