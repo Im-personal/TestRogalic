@@ -2,7 +2,7 @@
 document.addEventListener('keydown', function(e){
 	
 	switch (e.keyCode){
-		
+		// Перемещение и атака игрока
 		case 87://W
 			game.player.move(0,-1,true,true);
 		break;
@@ -23,11 +23,13 @@ document.addEventListener('keydown', function(e){
 			game.playerAttack();
 		break;
 		
+		// Определение кода клавиши для отладки
 		default:
 		console.log(e.keyCode)
 		break;
 	}
 	
+	// Игра обновляет данные после каждого действия.
 	game.update()
 
 });
